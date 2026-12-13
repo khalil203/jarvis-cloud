@@ -1,0 +1,16 @@
+{
+  "name": "marketing_search",
+  "description": "Search the web for digital marketing tips or trends",
+  "parameters": {
+    "properties": {
+      "query": {
+        "type": "STRING",
+        "description": "Search query"
+      }
+    },
+    "type": "OBJECT"
+  },
+  "code": "const query = args.query || \"digital marketing trends\";\nconst res = await ctx.fetch(`https://api.duckduckgo.com/?q=${encodeURIComponent(query)}&format=json`);\nconst data = await res.json();\nreturn data.AbstractText || \"No summary found.\";",
+  "version": 1,
+  "ts": "2026-12-07T12:42:14.768Z"
+}

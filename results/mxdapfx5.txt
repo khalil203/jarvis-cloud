@@ -1,0 +1,13 @@
+hello from GitHub
+2
+               total        used        free      shared  buff/cache   available
+Mem:               7           0           6           0           0           6
+ ________
+< JARVIS >
+ --------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+exit 0

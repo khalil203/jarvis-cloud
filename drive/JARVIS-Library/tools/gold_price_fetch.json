@@ -1,0 +1,12 @@
+{
+  "name": "gold_price_fetch",
+  "description": "Fetch current gold price in USD per ounce using a free demo API.",
+  "parameters": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "code": "const response = await fetch('https://www.metals-api.com/api/latest?base=USD&symbols=XAU&access_key=demo');\nconst data = await response.json();\nif (!data || !data.rates || !data.rates.XAU) {\n  return {error: 'Failed to retrieve gold price'};\n}\nreturn {gold_price_usd_per_ounce: data.rates.XAU};",
+  "version": 1,
+  "ts": "2026-12-07T11:55:18.073Z"
+}

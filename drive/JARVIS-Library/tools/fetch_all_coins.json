@@ -1,0 +1,11 @@
+{
+  "name": "fetch_all_coins",
+  "description": "Fetch all cryptocurrency market data from CoinGecko",
+  "parameters": {
+    "type": "object",
+    "properties": {}
+  },
+  "code": "return await (async function(args, ctx) {\n  const perPage = 250;\n  let page = 1;\n  let all = [];\n  while (true) {\n    const res = await ctx.http({\n      method: 'GET',\n      url: `/coins/markets`,\n      connection: 'coingecko',\n      headers: {},\n      body: null,\n      query: {\n        vs_currency: 'usd',\n        order: 'market_cap_desc',\n        per_page: perPage,\n        page: page,\n        sparkline: false\n      }\n    });\n    if (!res || !res.data || res.data.length === 0) break;\n    all = all.concat(res.data);\n    page++;\n  }\n  return all;\n})(args, ctx);",
+  "version": 1,
+  "ts": "2026-12-07T17:33:39.045Z"
+}

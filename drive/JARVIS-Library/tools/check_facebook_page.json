@@ -1,0 +1,24 @@
+{
+  "name": "check_facebook_page",
+  "description": "Fetch recent posts from a Facebook page using Graph API.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "access_token": {
+        "type": "string",
+        "description": "Valid Facebook Graph API access token."
+      },
+      "page_id": {
+        "type": "string",
+        "description": "Facebook page ID or username."
+      }
+    },
+    "required": [
+      "page_id",
+      "access_token"
+    ]
+  },
+  "code": "return await (async function(args, ctx) {\n  const {page_id, access_token} = args;\n  const url = `https://graph.facebook.com/v12.0/${page_id}/feed?access_token=${access_token}&limit=5`;\n  const res = await ctx.http({method: 'GET', url});\n  if (!res.ok) return `Error: ${res.status} ${res.statusText}`;\n  const data = await res.json();\n  return data;\n})(args, ctx);",
+  "version": 1,
+  "ts": "2026-12-07T14:24:39.324Z"
+}

@@ -1,0 +1,40 @@
+name: Mirror site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - ".github/workflows/deploy-site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage the page
+        run: |
+          mkdir -p /tmp/site
+          cp app/*.html app/*.css app/*.js app/*.json app/*.png app/*.svg app/*.webmanifest /tmp/site/
+      - name: Publish to jarvis-kh
+        env:
+          TOKEN: ${{ secrets.MIRROR_TOKEN }}
+        run: |
+          cd /tmp/site
+          git init -q
+          git checkout -q -b main
+          git config user.name "jarvis-bot"
+          git config user.email "104102583+khalil203@users.noreply.github.com"
+          git add -A
+          git commit -q -m "site ${GITHUB_SHA::7}"
+          git push -q --force "https://x-access-token:${TOKEN}@github.com/khalil203/jarvis-kh.git" main
+      - name: Trigger Cloudflare Pages build
+        env:
+          HOOK: ${{ secrets.PAGES_DEPLOY_HOOK }}
+        run: |
+          curl -fsS -X POST "$HOOK" > /dev/null
+          echo "build triggered"

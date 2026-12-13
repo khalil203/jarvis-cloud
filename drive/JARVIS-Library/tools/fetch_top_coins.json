@@ -1,0 +1,15 @@
+{
+  "name": "fetch_top_coins",
+  "description": "Fetch top N cryptocurrency prices from CoinGecko",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer"
+      }
+    }
+  },
+  "code": "return await (async function(args, ctx) {\n  const limit = args.limit || 250;\n  const url = `/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=${limit}&page=1&sparkline=false`;\n  const resp = await ctx.http({\n    method: 'GET',\n    url: url,\n    connection: 'coingecko'\n  });\n  if (!resp.ok) return {error: 'Failed to fetch'};\n  const data = await resp.json();\n  return data;\n})(args, ctx);",
+  "version": 1,
+  "ts": "2026-12-07T17:30:27.406Z"
+}

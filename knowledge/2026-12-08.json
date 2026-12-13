@@ -1,0 +1,39 @@
+{
+ "briefing": "• Make promotes a visual automation platform for connecting apps, data, and AI models.\n• Its website advertises a free plan with no credit card and no time limit; usage limits were not provided.\n• Make says it supports more than 3,500 app integrations and custom code.\n• The provided research does not establish which AI features or integrations are included free.\n• Use the free tier only after checking current limits; the search results are mostly Make pages, not Thailand-specific earning research.",
+ "insights": [
+  "Make is a hosted automation platform, not open-source.",
+  "The source page advertises a free plan, but does not state its usage limits or feature restrictions.",
+  "Make describes visual workflow building, app integrations, and optional JavaScript or Python custom code.",
+  "The research does not confirm Thailand-specific payment, tax, or platform eligibility details.",
+  "The search results provide no evidence that Make itself generates income; earning depends on a useful service or product and finding customers."
+ ],
+ "skills": [
+  {
+   "name": "qualify-free-tools",
+   "instruction": "Before suggesting a tool, verify its current free-plan limits, required payment details, and access in Thailand from official documentation. Separate verified facts from unknowns; offer a local or open-source fallback if the free tier is insufficient."
+  },
+  {
+   "name": "sell-workflow-setup",
+   "instruction": "Identify one repetitive task for a small business, such as routing event inquiries or organizing content leads. Sketch a simple workflow with free tools, build a working demo, test it with sample data, and pitch a fixed-scope setup or tutorial. Confirm every required service can be used without payment before promising delivery."
+  }
+ ],
+ "money_ideas": [
+  "Offer Thai small businesses a free workflow audit, then charge for a clearly scoped setup only if the workflow can be delivered using tools the client already has or free tiers.",
+  "Create short tutorials showing creators how to automate content planning or event inquiry tracking, and monetize through platform creator programs where eligible.",
+  "Sell a downloadable event-planning or social-content template through a platform that permits free listings, checking transaction fees before choosing it.",
+  "Provide freelance lead organization and follow-up setup for local event organizers using their existing free tools; agree on scope and payment directly with the client."
+ ],
+ "tool_ideas": [
+  "Use Make's advertised free tier for a small prototype, after checking current operation limits and integrations.",
+  "Build a local lead-tracking prototype with Python and SQLite, both free and open-source, and export records as CSV.",
+  "Use n8n Community Edition for self-hosted automation when hosting is already available at no cost; avoid assuming hosting itself is free.",
+  "Create reusable Thai-English inquiry forms and workflow templates using a free spreadsheet or open-source office suite."
+ ],
+ "sources": [
+  "https://www.make.com/"
+ ],
+ "date": "2026-12-08",
+ "topics": [
+  "make money online with free AI tools in Thailand"
+ ]
+}
