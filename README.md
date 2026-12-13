@@ -41,5 +41,5 @@ Manual fallback (from the repo root):
 ```bash
 rm -rf /tmp/jarvis-site && mkdir -p /tmp/jarvis-site
 cp app/*.html app/*.css app/*.js app/*.json app/*.png app/*.svg app/*.webmanifest /tmp/jarvis-site/
-npx wrangler pages deploy /tmp/jarvis-site --project-name jarvis-kh --branch main
+npx -y surge /tmp/jarvis-site jarvis-cloud.surge.sh
 ```
