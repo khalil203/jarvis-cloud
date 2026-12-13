@@ -33,9 +33,9 @@ python3 scripts/learn.py      # daily learning → knowledge/
 npx serve app                 # preview the page locally
 ```
 
-Deploy: just push. When `app/` changes, `deploy-site.yml` publishes it to the public
-`khalil203/jarvis-kh` repo and calls the Pages deploy hook, which rebuilds
-https://jarvis-kh.pages.dev. No manual step.
+Deploy: just push. When `app/` changes, `deploy-site.yml` calls the Cloudflare Pages deploy
+hook; the `jarvis-kh` project builds straight from this repo (`app/` → `dist/`) and updates
+https://jarvis-kh.pages.dev. No manual step, no mirror repo.
 
 Manual fallback (from the repo root):
 
