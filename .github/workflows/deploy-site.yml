@@ -15,6 +15,19 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+
+      - name: Stage site
+        run: |
+          mkdir -p dist
+          cp app/*.html app/*.css app/*.js app/*.json app/*.png app/*.svg app/*.webmanifest dist/
+
+      - name: Deploy to jarvis-cloud.surge.sh
+        env:
+          SURGE_LOGIN: ${{ secrets.SURGE_LOGIN }}
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+        run: npx -y surge dist jarvis-cloud.surge.sh
+
       - name: Trigger Cloudflare Pages build
         env:
           HOOK: ${{ secrets.PAGES_DEPLOY_HOOK }}
