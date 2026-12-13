@@ -27,10 +27,3 @@ jobs:
           SURGE_LOGIN: ${{ secrets.SURGE_LOGIN }}
           SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
         run: npx -y surge dist jarvis-cloud.surge.sh
-
-      - name: Trigger Cloudflare Pages build
-        env:
-          HOOK: ${{ secrets.PAGES_DEPLOY_HOOK }}
-        run: |
-          curl -fsS -X POST "$HOOK" > /dev/null
-          echo "build triggered"

@@ -52,7 +52,7 @@ Large libraries (face model, hand tracking, fonts) load from CDNs and are cached
 
 | Surface | Target | Status |
 |---------|--------|--------|
-| JARVIS page | Cloudflare Pages `jarvis-kh` ← this public repo (`app/` → `dist/`) ← `deploy-site.yml` + deploy hook | live |
+| JARVIS page | Surge `jarvis-cloud.surge.sh` ← this public repo (`app/` → `dist/`) ← `deploy-site.yml` | live |
 | Engine | GitHub Actions + Render health | live |
 
 ## Rules

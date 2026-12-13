@@ -3,7 +3,7 @@
 One repository, one page, one intelligence. JARVIS talks, sees, acts, remembers, learns every
 day, keeps notes and links, and drafts studio briefs — without splitting into separate products.
 
-**Live:** https://jarvis-kh.pages.dev
+**Live:** https://jarvis-cloud.surge.sh
 
 ## What is inside
 
@@ -33,9 +33,8 @@ python3 scripts/learn.py      # daily learning → knowledge/
 npx serve app                 # preview the page locally
 ```
 
-Deploy: just push. When `app/` changes, `deploy-site.yml` calls the Cloudflare Pages deploy
-hook; the `jarvis-kh` project builds straight from this repo (`app/` → `dist/`) and updates
-https://jarvis-kh.pages.dev. No manual step, no mirror repo.
+Deploy: just push. When `app/` changes, `deploy-site.yml` publishes `app/` to Surge and the page
+updates at https://jarvis-cloud.surge.sh. No manual step, one repo, one live page.
 
 Manual fallback (from the repo root):
 
