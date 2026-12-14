@@ -3,7 +3,7 @@
 One repository, one page, one intelligence. JARVIS talks, sees, acts, remembers, learns every
 day, keeps notes and links, and drafts studio briefs — without splitting into separate products.
 
-**Live:** https://jarvis-cloud.surge.sh
+**Live:** https://jarviscloud.pages.dev (alias https://jarvis-cloud.surge.sh)
 
 ## What is inside
 
@@ -34,7 +34,7 @@ npx serve app                 # preview the page locally
 ```
 
 Deploy: just push. When `app/` changes, `deploy-site.yml` publishes `app/` to Surge and the page
-updates at https://jarvis-cloud.surge.sh. No manual step, one repo, one live page.
+updates https://jarviscloud.pages.dev (and the Surge alias). No manual step, one repo, one page.
 
 Manual fallback (from the repo root):
 

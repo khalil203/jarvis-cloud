@@ -2,7 +2,7 @@
 
 Our own voice AI assistant — the main brain for work. Built from scratch, 100% ours.
 
-**Open:** https://jarvis-cloud.surge.sh/ (phone or laptop, installable as an app)
+**Open:** https://jarviscloud.pages.dev/ (phone or laptop, installable as an app)
 
 ## Interface, eyes and hands
 - **Holographic core**: a particle sphere that breathes when idle, opens up when listening, swirls when thinking, ripples with its voice and turns toward you. Clock ring, live voice meter, and side panels show weather, vision, tasks and system status. Text controls only.
