@@ -1,0 +1,52 @@
+name: Build JARVIS Desktop Apps
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'shells/desktop/**'
+      - 'app/**'
+      - '.github/workflows/desktop-apps.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            platform: macOS
+          - os: windows-latest
+            platform: Windows
+          - os: ubuntu-latest
+            platform: Linux
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: shells/desktop/package-lock.json
+      - name: Prepare app icon
+        shell: bash
+        run: |
+          mkdir -p shells/desktop/build
+          cp app/apple-touch-icon.png shells/desktop/build/icon.png
+      - name: Install desktop dependencies
+        working-directory: shells/desktop
+        run: npm ci
+      - name: Build installer
+        working-directory: shells/desktop
+        run: npm run dist
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: JARVIS-${{ matrix.platform }}-${{ github.run_number }}
+          path: shells/desktop/dist/*
+          if-no-files-found: error
+          retention-days: 30
