@@ -280,3 +280,9 @@ input,select,textarea{border-radius:7px}
 .ai-model-links a{display:inline-block;padding:7px 10px;border:1px solid var(--line);border-radius:7px;color:var(--ice);font-size:13px;text-decoration:none}
 .ai-generation small{margin-top:10px}
 @media(max-width:520px){.ai-studio{padding:14px}.ai-upload-actions button{flex:1 1 40%}.ai-file-card{align-items:flex-start}.ai-file-actions{flex-direction:column}.ai-categories{gap:4px}}
+
+/* JARVIS 71: clear iconography and faster perceived interaction */
+.ui-icon{display:inline-grid;place-items:center;min-width:1.35em;margin-right:.42em;color:var(--ice);font-size:1.08em;line-height:1;vertical-align:-.04em;text-shadow:0 0 10px #7fe9ff35}
+.bar .ui-icon{margin-right:.38em}.mrow{gap:10px}.mrow .ui-icon{width:1.4em;flex:0 0 1.4em;text-align:center}.quick button{display:inline-flex;align-items:center;gap:2px;min-height:36px;content-visibility:auto;contain:layout paint}.quick button:active,.bar button:active,.mrow:active{transform:translateY(1px)}
+html{scroll-behavior:smooth}#boot{will-change:opacity}.sheet,.drawer{will-change:transform}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
