@@ -43,7 +43,7 @@ class MainActivity : FragmentActivity() {
         web.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(v: WebView, request: WebResourceRequest): Boolean {
                 val u = request.url
-                val internal = u.scheme == "https" && (u.host == "jarviscloud.pages.dev" || u.host?.endsWith(".pages.dev") == true)
+                val internal = u.scheme == "https" && u.host == "jarviscloud.pages.dev"
                 if (!internal) { try { startActivity(Intent(Intent.ACTION_VIEW, u)) } catch (_: Exception) {} }
                 return !internal
             }
