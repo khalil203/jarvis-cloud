@@ -36,7 +36,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p shells/desktop/build
-          cp app/apple-touch-icon.png shells/desktop/build/icon.png
+          cp app/icon-512.png shells/desktop/build/icon.png
       - name: Install desktop dependencies
         working-directory: shells/desktop
         run: npm ci
