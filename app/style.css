@@ -239,3 +239,44 @@ input,select,textarea{border-radius:7px}
 @media(prefers-reduced-motion:reduce){
   .ring,.ring.ok,.steps li{transform:none!important}
 }
+
+
+/* v67 — integrated multimodal AI Studio, retaining the JARVIS HUD visual language. */
+.ai-studio{width:min(820px,100%);z-index:26;overflow-y:auto}
+.ai-studio .ai-intro{color:var(--soft);font-size:14px;line-height:1.5;margin:0 0 14px}
+.ai-upload,.ai-generation{border:1px solid var(--line);background:#031120a8;padding:13px;margin:12px 0}
+.ai-drop{border:1px dashed rgba(127,233,255,.48);background:#7fe9ff08;padding:18px 12px;text-align:center;transition:background .2s,border-color .2s}
+.ai-drop.drag{border-color:var(--ice);background:#7fe9ff1c}
+.ai-drop-icon{font-size:30px;color:var(--ice);line-height:1.2}
+.ai-drop b{display:block;color:var(--white);margin:5px 0}
+.ai-drop small,.ai-generation small{display:block;color:var(--soft);font-size:12px;line-height:1.5;margin:6px auto}
+.ai-upload-actions,.ai-generation-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.ai-upload-actions button,.ai-generation-actions button,.ai-file-heading button{padding:7px 10px;font-size:13px}
+.ai-status{min-height:1.4em;color:var(--soft);font-size:13px;margin:8px 0}
+.ai-status.error{color:var(--alert)}
+.ai-file-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 6px;color:var(--ice)}
+.ai-file-list{display:grid;gap:6px;max-height:220px;overflow:auto}
+.ai-file-card{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);padding:7px 9px;background:#020b15}
+.ai-file-card.selected{border-color:var(--ice);background:#7fe9ff10}
+.ai-file-info{min-width:0;flex:1;text-align:left;border:0;background:transparent;padding:2px;color:var(--white)}
+.ai-file-info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.ai-file-info small{display:block;color:var(--soft);font-size:11px}
+.ai-file-actions{display:flex;gap:5px}
+.ai-file-actions button{font-size:11px;padding:5px 7px}
+.ai-preview{display:grid;gap:8px;place-items:center;min-height:95px;max-height:390px;overflow:auto;margin:10px 0;padding:10px;border:1px solid var(--line);background:#020812;color:var(--soft);font-size:12px}
+.ai-preview-media{display:block;max-width:100%;max-height:310px;object-fit:contain}
+.ai-preview video,.ai-preview audio{width:100%}
+.ai-preview iframe{width:100%;height:300px;border:0;background:white}
+.ai-preview-note{margin:0}
+.ai-empty{color:var(--soft);font-size:13px;text-align:center}
+.ai-studio label{display:block;color:var(--soft);font:500 12px/1.4 Rajdhani,system-ui;letter-spacing:.12em;margin:10px 0 5px}
+.ai-studio textarea{width:100%;background:var(--void);color:var(--white);border:1px solid var(--line);border-radius:7px;padding:10px;font:15px/1.45 Rajdhani,system-ui;resize:vertical}
+.ai-studio .ai-primary{display:block;width:100%;margin-top:8px;padding:11px;background:var(--ice);color:var(--void);border-color:var(--ice);font-weight:600}
+.ai-generation h3{font-size:17px;color:var(--ice);font-weight:500;margin:4px 0 8px}
+.ai-categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:10px 0}
+.ai-categories button{padding:8px 5px;font-size:14px;color:var(--soft);border-color:var(--line)}
+.ai-categories button.on{color:var(--ice);border-color:var(--ice);background:#7fe9ff14}
+.ai-model-links{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.ai-model-links a{display:inline-block;padding:7px 10px;border:1px solid var(--line);border-radius:7px;color:var(--ice);font-size:13px;text-decoration:none}
+.ai-generation small{margin-top:10px}
+@media(max-width:520px){.ai-studio{padding:14px}.ai-upload-actions button{flex:1 1 40%}.ai-file-card{align-items:flex-start}.ai-file-actions{flex-direction:column}.ai-categories{gap:4px}}
