@@ -32,6 +32,24 @@
   let busy = false, unlocked = false;
   const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+  // Native Android builds delegate unlock to Android BiometricPrompt. The web camera
+  // face scanner remains available in browsers and is never started inside the APK.
+  if (window.JarvisAndroid?.nativeAuth?.()) {
+    window.jarvisNativeUnlock = () => {
+      unlocked = true;
+      gate.classList.add('gone');
+      try { wake(); } catch (e) { say('JARVIS could not wake: ' + (e.message || e)); }
+    };
+    window.jarvisNativeRelock = () => {
+      unlocked = false;
+      gate.classList.remove('gone');
+      say('Confirm your identity to unlock JARVIS');
+      window.JarvisAndroid.requestUnlock();
+    };
+    say('Waiting for Android biometric authentication…');
+    return;
+  }
+
   // Device that already knows JARVIS but has no face saved yet: let it start, Face ID can be added later
   if (hasBrain() && !hasFace()) { say('Tap to start'); }
   // once a face is enrolled, the only ways in are your face or the full cloud restore (GitHub token + phrase)
