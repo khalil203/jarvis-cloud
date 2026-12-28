@@ -2,7 +2,7 @@
 const { app, BrowserWindow, Tray, Menu, globalShortcut, session, systemPreferences, nativeImage, shell } = require('electron');
 const path = require('path');
 const bridge = require('./bridge');
-const URL = 'https://khalil203.github.io/khalil203/jarvis/';
+const URL = 'https://jarviscloud.pages.dev/';
 let win, tray, B;
 
 if (!app.requestSingleInstanceLock()) app.quit();
