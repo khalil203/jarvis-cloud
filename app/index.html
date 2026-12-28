@@ -15,12 +15,12 @@
 <meta name="apple-mobile-web-app-title" content="JARVIS">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://api.groq.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=66">
+<link rel="stylesheet" href="style.css?v=67">
 </head>
 <body>
 <script>
 /* Force upgrade: if a newer JARVIS is published, clear old copies and reload it (checked on open and every 10 minutes). */
-window.APP_V = '66';
+window.APP_V = '67';
 window.checkUpdate = async (quiet) => {
   try {
     const d = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json();
@@ -112,11 +112,55 @@ checkUpdate(false); setInterval(() => checkUpdate(true), 600000);
   <button id="btnHand" class="mrow tog">Hand control</button>
   <button id="btnChat" class="mrow">Conversation</button>
   <button id="btnBrain" class="mrow">Brain</button>
+  <button id="btnAIStudio" class="mrow">AI Studio · Media & Generation</button>
   <button id="btnFolder" class="mrow" hidden>Connect a folder</button>
   <button id="btnInstall" class="mrow" hidden>Install app</button>
   <button id="btnDesktop" class="mrow" hidden>Get the desktop app</button>
   <button id="btnSettings" class="mrow">Settings</button>
 </section>
+
+
+<aside id="aiStudio" class="drawer ai-studio">
+  <h2>AI Studio <button id="aiStudioClose" class="x" type="button">Close</button></h2>
+  <p class="ai-intro">One creative workspace inside JARVIS. Upload and inspect your media, ask JARVIS to understand it, and launch open-model generation workflows. Files are stored locally in this browser unless you download them.</p>
+  <section class="ai-upload">
+    <div id="aiDrop" class="ai-drop">
+      <div class="ai-drop-icon">＋</div>
+      <b>Drop files here or select from your device</b>
+      <small>Images · Video · Audio · PDF · DOCX · XLSX · CSV · Text · Code</small>
+      <div class="ai-upload-actions">
+        <button id="aiUpload" type="button">Choose files</button>
+        <button id="aiCamera" type="button">Take photo</button>
+        <button id="aiVideo" type="button">Record video</button>
+        <button id="aiRecord" type="button">Record audio</button>
+      </div>
+      <input id="aiFiles" type="file" multiple accept="image/*,video/*,audio/*,.pdf,.docx,.xlsx,.xls,.csv,.txt,.md,.json,.xml,.html,.js,.ts,.py,.css,.yaml,.yml,.log,.sql" hidden>
+    </div>
+    <p id="aiFileStatus" class="ai-status" role="status" aria-live="polite">Select one or more files to begin. Maximum 250 MB per file.</p>
+    <div class="ai-file-heading"><b>Your media library</b><button id="aiClearFiles" type="button">Clear library</button></div>
+    <div id="aiFileList" class="ai-file-list"></div>
+    <div id="aiPreview" class="ai-preview"><p class="ai-empty">Choose a file to preview it here.</p></div>
+    <label for="aiPrompt">WHAT SHOULD JARVIS DO WITH THIS FILE?</label>
+    <textarea id="aiPrompt" rows="3" placeholder="Describe what you want to know, extract, improve or create…"></textarea>
+    <button id="aiAnalyze" class="ai-primary" type="button">Analyze selected file with JARVIS</button>
+  </section>
+  <section class="ai-generation">
+    <h3 id="aiGenTitle">Create image with open models</h3>
+    <nav class="ai-categories" aria-label="Generation type">
+      <button type="button" data-ai-category="image" class="on">Image</button>
+      <button type="button" data-ai-category="video">Video</button>
+      <button type="button" data-ai-category="audio">Audio</button>
+      <button type="button" data-ai-category="3d">3D</button>
+    </nav>
+    <div id="aiModelLinks" class="ai-model-links"></div>
+    <div class="ai-generation-actions">
+      <button id="aiColab" type="button">Open free Colab workspace ↗</button>
+      <button id="aiHf" type="button">Explore Hugging Face Spaces ↗</button>
+      <button id="aiCopyPrompt" type="button">Copy prompt</button>
+    </div>
+    <small>Generation runs on the selected model provider. Free GPU availability and quotas vary; JARVIS will not silently start paid compute. This launcher does not claim unlimited GPU capacity.</small>
+  </section>
+</aside>
 
 <section id="sheet" class="sheet">
   <div class="grab" data-closesheet></div>
@@ -236,20 +280,21 @@ checkUpdate(false); setInterval(() => checkUpdate(true), 600000);
   <div id="brainBody"></div>
 </aside>
 
-<script src="core.js?v=66"></script>
-<script src="tools.js?v=66"></script>
-<script src="app.js?v=66"></script>
-<script src="ext.js?v=66"></script>
-<script src="files.js?v=66"></script>
-<script src="cloud.js?v=66"></script>
-<script src="builtin.js?v=66"></script>
-<script src="learn.js?v=66"></script>
-<script src="agents.js?v=66"></script>
-<script src="autonomy.js?v=66"></script>
-<script src="devices.js?v=66"></script>
-<script src="hud.js?v=66"></script>
-<script src="face-guard.js?v=66"></script>
-<script src="lock.js?v=66"></script>
-<script src="mind.js?v=66"></script>
+<script src="core.js?v=67"></script>
+<script src="tools.js?v=67"></script>
+<script src="app.js?v=67"></script>
+<script src="ext.js?v=67"></script>
+<script src="files.js?v=67"></script>
+<script src="ai-studio.js?v=67"></script>
+<script src="cloud.js?v=67"></script>
+<script src="builtin.js?v=67"></script>
+<script src="learn.js?v=67"></script>
+<script src="agents.js?v=67"></script>
+<script src="autonomy.js?v=67"></script>
+<script src="devices.js?v=67"></script>
+<script src="hud.js?v=67"></script>
+<script src="face-guard.js?v=67"></script>
+<script src="lock.js?v=67"></script>
+<script src="mind.js?v=67"></script>
 </body>
 </html>
